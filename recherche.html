@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Archives en lecture : La Gueule Ouverte, textes OCR en relecture collaborative et fac-similés.">
+  <title>Recherche · Archives en lecture</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body >
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ARCHIVES<br>EN LECTURE<span>.</span></a>
+      <nav class="main-nav" aria-label="Navigation principale"><a href="index.html" class="">Accueil</a><a href="index.html#numeros" class="">Numéros</a><a href="recherche.html" class="active">Recherche</a><a href="relecture.html" class="">Relecture collaborative</a></nav>
+    </div>
+  </header>
+  <main id="contenu" class="site-main">
+      <section class="search-hero"><p class="eyebrow acid">Recherche plein texte</p><h1>Chercher dans les archives</h1><p>La recherche porte sur les brouillons OCR des six numéros. Vérifiez toujours le résultat dans le fac-similé.</p></section>
+      <form id="search-form" class="search-form" role="search">
+        <label for="search-input">Mot, expression ou nom</label>
+        <div class="search-row"><input id="search-input" name="q" type="search" placeholder="Par exemple : Larzac, solaire, Fournier…" autocomplete="off"><select id="search-issue" name="numero"><option value="">Tous les numéros</option><option value="numero-n001">n°1 · Novembre 1972</option><option value="numero-n002">n°2 · Décembre 1972</option><option value="numero-n003">n°3 · Janvier 1973</option><option value="numero-n004">n°4 · Février 1973</option><option value="numero-n005">n°5 · Mars 1973</option><option value="numero-n006">n°6 · Avril 1973</option></select><button class="button button-primary" type="submit">Rechercher</button></div>
+      </form>
+      <p id="search-status" class="search-status" aria-live="polite">Saisissez au moins deux caractères.</p>
+      <div id="search-results" class="search-results"></div>
+    </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Un projet de Rudy WITTEMANN</strong>
+        <p>Textes OCR en relecture collaborative et documents originaux. Les scans restent la référence.</p>
+      </div>
+      <div class="footer-links">
+        <a class="" href="https://bsky.app/profile/wrudle.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky @wrudle.bsky.social</a>
+        <a class="" href="https://github.com/wrudle/gueuleouverte" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
+        <a class="" href="https://archivesautonomies.org/spip.php?rubrique553&amp;lang=fr" target="_blank" rel="noopener noreferrer">Archives Autonomies</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
