@@ -26,6 +26,7 @@
     const select = document.querySelector('[data-page-select]');
     const facsimile = document.getElementById('facsimile-current');
     const pdfBase = issueBody.getAttribute('data-pdf-base');
+    let currentPage = 1;
 
     function requestedPage() {
       const params = new URLSearchParams(window.location.search);
@@ -35,7 +36,22 @@
       return Math.max(1, Math.min(pages.length, value));
     }
 
+    function auxiliaryHash() {
+      return /^#(sommaire|article|doute)-/.test(window.location.hash);
+    }
+
+    function openAuxiliaryTarget() {
+      const details = document.querySelector('.sommaire-details');
+      if (details) details.open = true;
+      const url = new URL(window.location.href);
+      url.searchParams.set('page', String(currentPage));
+      history.replaceState(null, '', url.pathname.split('/').pop() + url.search + url.hash);
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView({ block: 'start' });
+    }
+
     function showPage(number, updateUrl) {
+      currentPage = number;
       pages.forEach(function (page) {
         page.hidden = parseInt(page.getAttribute('data-page'), 10) !== number;
       });
@@ -50,6 +66,7 @@
     }
 
     showPage(requestedPage(), false);
+    if (auxiliaryHash()) openAuxiliaryTarget();
     if (select) {
       select.addEventListener('change', function () {
         const number = parseInt(select.value, 10);
@@ -58,7 +75,13 @@
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
-    window.addEventListener('hashchange', function () { showPage(requestedPage(), false); });
+    window.addEventListener('hashchange', function () {
+      if (auxiliaryHash()) {
+        openAuxiliaryTarget();
+        return;
+      }
+      showPage(requestedPage(), false);
+    });
   }
 
   const searchForm = document.getElementById('search-form');

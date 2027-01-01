@@ -8,6 +8,8 @@ Site statique de lecture des six premiers numéros de *La Gueule Ouverte* transm
 - 109 contributions dans les sommaires de référence.
 - Recherche plein texte côté navigateur.
 - Navigation par page du PDF et accès direct au fac-similé.
+- Sommaires cliquables avec liens entre les contributions et les pages repérées.
+- Première occurrence des mots OCR les moins certains soulignée en orange, avec lien vers l'encart de relecture.
 - Transcription vérifiée de l'éditorial du n°1.
 - Relecture collaborative avec issues GitHub préremplies.
 
@@ -16,6 +18,8 @@ Site statique de lecture des six premiers numéros de *La Gueule Ouverte* transm
 Les textes extraits par Mistral OCR sont des **brouillons collaboratifs**. Des erreurs de reconnaissance, de colonnes et de ponctuation peuvent subsister. Les illustrations ne sont pas retranscrites dans le texte. Les PDF sources restent la référence.
 
 Les mots avec un score de confiance inférieur à 0,80 sont comptés comme mots à faible confiance. Ce seuil est un outil de relecture, pas une garantie d'exactitude.
+
+Les liens des sommaires distinguent les repères du sommaire OCR, les titres repérés dans le texte et les correspondances à vérifier. Lorsqu'aucune page fiable n'est disponible, une recherche du titre est proposée à la place.
 
 ## Publication GitHub Pages
 
